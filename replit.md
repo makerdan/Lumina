@@ -48,6 +48,10 @@ _Populate as you build — explicit user instructions worth remembering across s
 
 ## Agent rules
 
+### Creating plan files
+
+Use `node scripts/new-plan.mjs <filename> [title]` to create a new plan file in `.local/tasks/`. The script pre-fills both required Failure Gate sections (`## Pre-existing failures to ignore` and `## Validation`) with valid stubs, so the file is immediately compliant with the lint guard. Do not create plan files by hand without running this helper first.
+
 ### Failure Gate (hard gate — every plan, every task)
 
 - Every task plan MUST contain both `## Pre-existing failures to ignore` and `## Validation` sections — even when the failures list is empty. A plan missing either is defective; add the stub before any other work.
