@@ -1,0 +1,1 @@
+- [Port hygiene setup](port-hygiene.md) — dev scripts sweep their own PORT via scripts/free-ports.mjs; Vite artifacts need the hmr-keepalive ping plugin or preview drops after ~30s idle.

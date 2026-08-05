@@ -38,7 +38,13 @@ _Populate as you build — explicit user instructions worth remembering across s
 
 ## Gotchas
 
-_Populate as you build — sharp edges, "always run X before Y" rules._
+### Runtime hygiene (Port Authority)
+
+- Never start servers via `nohup`, `setsid`, or backgrounded shells (`cmd &`) — use named workflows.
+- Every service reads its port from `PORT`; never hard-code ports.
+- Each service's `dev` script sweeps its own port first via `node scripts/free-ports.mjs "$PORT"`, so workflow restarts never hit EADDRINUSE. Set `FREE_PORTS_DISABLE=1` to make the sweep a no-op (guard is permanent; the script also refuses to run when `NODE_ENV=production`).
+- The mockup sandbox's Vite config includes an `hmr-keepalive` plugin sending native WebSocket pings every 20s — required because the Replit preview proxy drops idle WebSockets after ~30s.
+- API health check: `GET /api/healthz` (reaches the Express backend, not an SPA fallback).
 
 ## Pointers
 

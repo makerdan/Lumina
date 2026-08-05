@@ -1,4 +1,4 @@
-import { defineConfig } from "vite";
+import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import path from "path";
@@ -27,10 +27,35 @@ if (!basePath) {
   );
 }
 
+/**
+ * The Replit preview proxy drops WebSocket connections after ~30s idle;
+ * only native protocol-level ping frames reset that timer. This plugin
+ * pings all HMR clients every 20s so the preview pane never goes stale.
+ */
+function hmrKeepAlivePlugin(): Plugin {
+  return {
+    name: "hmr-keepalive",
+    configureServer(server) {
+      const interval = setInterval(() => {
+        for (const client of server.ws.clients) {
+          try {
+            client.socket.ping();
+          } catch {
+            // client is closing — ignore
+          }
+        }
+      }, 20_000);
+      interval.unref();
+      server.httpServer?.on("close", () => clearInterval(interval));
+    },
+  };
+}
+
 export default defineConfig({
   base: basePath,
   plugins: [
     mockupPreviewPlugin(),
+    hmrKeepAlivePlugin(),
     react(),
     tailwindcss(),
     runtimeErrorOverlay(),
