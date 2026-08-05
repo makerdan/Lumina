@@ -52,6 +52,10 @@ _Populate as you build — explicit user instructions worth remembering across s
 
 Use `node scripts/new-plan.mjs <filename> [title]` to create a new plan file in `.local/tasks/`. The script pre-fills both required Failure Gate sections (`## Pre-existing failures to ignore` and `## Validation`) with valid stubs, so the file is immediately compliant with the lint guard. Do not create plan files by hand without running this helper first.
 
+### Pre-commit plan-lint hook
+
+`scripts/post-merge.sh` installs a git pre-commit hook (`scripts/pre-commit-plan-lint.sh`) that runs automatically before every commit. When any `.local/tasks/*.md` file is staged, the hook calls `node scripts/check-failure-gate.mjs --fix-stub`, which appends the required Failure Gate stubs to any non-compliant plan file and then re-stages the patched file. This is the last line of defence before a hand-written plan reaches the repo — the hook always exits 0 (it auto-fixes rather than blocks), so commits are never rejected outright.
+
 ### Failure Gate (hard gate — every plan, every task)
 
 - Every task plan MUST contain both `## Pre-existing failures to ignore` and `## Validation` sections — even when the failures list is empty. A plan missing either is defective; add the stub before any other work.
