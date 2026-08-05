@@ -46,6 +46,18 @@ _Populate as you build — explicit user instructions worth remembering across s
 - The mockup sandbox's Vite config includes an `hmr-keepalive` plugin sending native WebSocket pings every 20s — required because the Replit preview proxy drops idle WebSockets after ~30s.
 - API health check: `GET /api/healthz` (reaches the Express backend, not an SPA fallback).
 
+## Agent rules
+
+### Failure Gate (hard gate — every plan, every task)
+
+- Every task plan MUST contain both `## Pre-existing failures to ignore` and `## Validation` sections — even when the failures list is empty. A plan missing either is defective; add the stub before any other work.
+- Before writing any plan, the Planner completes the discovery checklist (memory scan, recent-task scan, spot-run when applicable) and emits the announcement line: `[FAILURE-GATE] Discovery checklist complete. Pre-existing failures documented: <N>. Validation command: `<command>`.`
+- The `## Validation` command is the **ceiling**. The Build agent runs exactly that tier — never a heavier one, for any reason. Escalation is never the Build agent's call.
+- Valid validation tiers: `typecheck` (runs `pnpm run typecheck`). The project has no test suites; do not invent heavier tiers.
+- Known-flaky patterns: none yet. Record any discovered pattern in `.agents/memory/MEMORY.md` and here.
+- TypeScript/typecheck failures are excluded — treat them as task failures, not classifiable pre-existing failures.
+- Enforcement: skill at `.agents/skills/failure-gate/SKILL.md`; lint guard `scripts/check-failure-gate.mjs` (strict / `--fix-stub` / `--stubs-only`, scans `.local/tasks/`); auto-remediate pipeline `pnpm --filter @workspace/scripts run check-plans` (fix-stub then strict). Keep all layers in sync when changing the rule.
+
 ## Pointers
 
 - See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and package details

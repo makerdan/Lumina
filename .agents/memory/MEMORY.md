@@ -1,1 +1,2 @@
 - [Port hygiene setup](port-hygiene.md) — dev scripts sweep their own PORT via scripts/free-ports.mjs; Vite artifacts need the hmr-keepalive ping plugin or preview drops after ~30s idle.
+- [Plan lint guard gotchas](plan-lint-guard.md) — match plan section headings at line start only (prose mentions `## Validation` in backticks); valid tier list is `typecheck` only.
