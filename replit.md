@@ -54,7 +54,12 @@ Use `node scripts/new-plan.mjs <filename> [title]` to create a new plan file in 
 
 ### Pre-commit plan-lint hook
 
-`scripts/post-merge.sh` installs a git pre-commit hook (`scripts/pre-commit-plan-lint.sh`) that runs automatically before every commit. When any `.local/tasks/*.md` file is staged, the hook calls `node scripts/check-failure-gate.mjs --fix-stub`, which appends the required Failure Gate stubs to any non-compliant plan file and then re-stages the patched file. This is the last line of defence before a hand-written plan reaches the repo — the hook always exits 0 (it auto-fixes rather than blocks), so commits are never rejected outright.
+The git pre-commit hook (`scripts/pre-commit-plan-lint.sh`) is installed automatically in two ways:
+
+- **`pnpm install`** — the root `postinstall` script runs `scripts/install-git-hooks.sh`, so any contributor who clones the repo and runs `pnpm install` gets the hook immediately.
+- **`scripts/post-merge.sh`** — also calls `install-git-hooks.sh` after every merge.
+
+`scripts/install-git-hooks.sh` is idempotent: it copies the hook when none exists, appends a call when a different hook is already present, and does nothing when the plan-lint hook is already installed. When any `.local/tasks/*.md` file is staged, the hook calls `node scripts/check-failure-gate.mjs --fix-stub`, which appends the required Failure Gate stubs to any non-compliant plan file and then re-stages the patched file. The hook always exits 0 (it auto-fixes rather than blocks), so commits are never rejected outright.
 
 ### Failure Gate (hard gate — every plan, every task)
 
