@@ -3,32 +3,33 @@
 > > **🔎 Searching the web**
 > 
 > 🔍 **Search Query:**
->   • `makerdan lumina GitHub Lumina LED Light`
->   • `github makerdan/lumina Replit Designathon August 2026`
+>   • `makerdan lumina GitHub repository`
+>   • `makerdan/lumina Lumina LED Light Replit Designathon`
 > 
 > 📚 **Found 15 Sources**
 > 
 > 1. **Replit Designathon**
 >    🔗 https://buildathons.replit.app/replit-designathon/gallery
 > 
-> 2. **Replit Designathon**
->    🔗 https://buildathons.replit.app/replit-designathon
+> 2. **Project Gallery - BuildHub — Replit's Home for Online Buildathons**
+>    📅 Published: 2026-10-08
+>    🔗 https://buildathons.replit.app/gallery
 > 
-> 3. **Replit Designathon · Luma**
->    📅 Published: 2026-08-04
->    🔗 https://luma.com/70wipkmf
+> 3. **The Prompt I Used to Build Lumina, an Interactive Light Gallery on Replit (Pull-Chain Physics, Drag-to-Dim, Hold-to-Ignite)**
+>    📅 Published: 2026-08-18
+>    🔗 https://www.avivashishta.com/blog/prompt-lumina-interactive-light-gallery-replit
 > 
 >    *...and 12 more sources*
 > 
 
-**Lumina LED Light** is a Replit Designathon project for turning uploaded or preset images into digital artwork and a physical LED edge-lit sculpture. The Designathon gallery lists that as the project’s purpose. [[1]](https://buildathons.replit.app/replit-designathon/gallery)
+The repository’s `replit.md` **does specify a stack**: pnpm workspaces, Node.js 24, TypeScript 5.9, Express 5, PostgreSQL with Drizzle ORM, Zod, Orval, and esbuild. The document’s product description and repository map are still template placeholders.
 
-The supplied `replit.md` documents a **pnpm/Node.js 24/TypeScript** workspace with an **Express 5 API**, **PostgreSQL and Drizzle ORM**, and **Zod** validation. It does not specify the app’s full frontend stack, and its project-description and repository-map sections are still template placeholders. No deployed URL is provided.
+The Designathon gallery describes **Lumina LED Light** as a tool for uploading an image or choosing a preset to create digital artwork and physical LED edge-lit art. It lists Dan Fikes as the creator. [[1]](https://buildathons.replit.app/gallery)
 
 
 ---
 
 **References:**
 
-[1] **Replit Designathon**
- <https://buildathons.replit.app/replit-designathon/gallery>
+[1] **Project Gallery - BuildHub — Replit's Home for Online Buildathons**
+ <https://buildathons.replit.app/gallery>
